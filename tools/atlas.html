@@ -1,0 +1,36 @@
+<body><script type=module>
+// Build-time tool: paints the 4x2 leaf atlas (512px cells) used by every 3D leaf.
+import {outline,allVeins,blade,stem} from '/js/leafshape.js';
+let seed=7;const R=()=>(seed=(seed*16807)%2147483647)/2147483647,rr=(a,b)=>a+(b-a)*R();
+const C=512,cv=document.createElement('canvas');cv.width=C*4;cv.height=C*2;const g=cv.getContext('2d');
+const maple=x=>{const o=outline();x.beginPath();x.moveTo(o[0][0][0],o[0][0][1]);for(const[,a,b,c]of o)x.bezierCurveTo(a[0],a[1],b[0],b[1],c[0],c[1]);x.closePath()};
+const oak=x=>{const h=[[0,100],[10,97],[15,88],[10,80],[20,79],[27,70],[24,62],[14,58],[26,58],[36,50],[34,40],[17,37],[28,35],[33,26],[28,17],[13,18],[16,9],[8,3],[0,0]];x.beginPath();x.moveTo(0,100);const p=h.concat(h.slice(1,-1).reverse().map(([a,b])=>[-a,b]));for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length];x.quadraticCurveTo(a[0],a[1],(a[0]+b[0])/2,(a[1]+b[1])/2)}x.closePath()};
+const beech=x=>{x.beginPath();x.moveTo(0,0);const N=11;for(let s of[1,-1]){for(let i=1;i<=N;i++){const t=(s>0?i:N-i)/N,w=34*Math.sin(Math.PI*Math.pow(t,.8))**.9;const y=t*100;const t0=(s>0?i-.5:N-i+.5)/N,w0=36*Math.sin(Math.PI*Math.pow(t0,.8))**.9+1.5;x.quadraticCurveTo(s*w0,t0*100,s*(t>=1||t<=0?0:w),y)}}x.closePath()};
+const ginkgo=x=>{x.beginPath();x.moveTo(0,4);x.bezierCurveTo(14,26,40,34,62,52);x.bezierCurveTo(60,66,52,76,42,84);x.quadraticCurveTo(38,80,34,88);x.quadraticCurveTo(28,86,22,94);x.quadraticCurveTo(12,92,4,95);x.quadraticCurveTo(1,78,0,62);x.quadraticCurveTo(-1,80,-5,96);x.quadraticCurveTo(-14,92,-22,95);x.quadraticCurveTo(-27,87,-35,88);x.quadraticCurveTo(-39,80,-44,83);x.bezierCurveTo(-54,74,-61,64,-62,51);x.bezierCurveTo(-40,33,-14,26,0,4);x.closePath()};
+const P=(x,a)=>{x.beginPath();a.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.closePath()};
+function veinsOf(k){if(k=='maple'){const v=allVeins();return[v.main,v.side]}
+ if(k=='oak'){const s=[];for(const[y,X,Y]of[[10,26,24],[28,31,44],[46,24,65],[64,16,84]])for(const q of[1,-1])s.push([[0,y],[q*X*.55,(y+Y)/2-2],[q*X,Y]]);return[[[[0,0],[0,96]]],s]}
+ if(k=='beech'){const s=[];for(let i=1;i<9;i++)for(const q of[1,-1]){const y=i*10,w=31*Math.sin(Math.PI*Math.pow(Math.min(1,(y+14)/100),.8))**.9;s.push([[0,y],[q*w*.55,y+7],[q*w,y+17]])}return[[[[0,0],[0,97]]],s]}
+ const s=[];for(let i=-13;i<=13;i++){const a=i/13*.88;s.push([[0,4],[Math.sin(a)*42,8+Math.cos(a)*36],[Math.sin(a*1.02)*76,14+Math.cos(a)*74]])}return[[],s]}
+const kinds=[['maple',['#d9822b','#a8431a','#5e1f0d'],'#f2c77a'],['maple',['#f0c561','#d29a30','#9a5a1c'],'#fff0c4'],['oak',['#b0692c','#7a3d18','#41200f'],'#d8a566'],['ginkgo',['#f6d271','#e2ac3a','#b9791f'],'#fff2bd'],
+['beech',['#d8b888','#b98a52','#7d5227'],'#f3e2bd'],['beech',['#c9601f','#8f3512','#4c190a'],'#eaa860'],['oak',['#d99a45','#a8631f','#643310'],'#f0cf94'],['maple',['#6d3318','#3c1a0d','#1c0c06'],'#a96a3a']];
+kinds.forEach(([k,col,vc],n)=>{const ox=(n%4)*C,oy=(n>>3?0:Math.floor(n/4))*C;
+ const t=document.createElement('canvas');t.width=t.height=C;const x=t.getContext('2d');
+ const S=C/ (k=='maple'?156:k=='ginkgo'?146:140);x.translate(C/2,C-10-(k=='maple'?30:34)*S);x.scale(S,-S);
+ const path=x=>({maple,oak,beech,ginkgo})[k](x);
+ x.save();path(x);x.clip();
+ const gr=x.createRadialGradient(0,30,4,0,45,75);gr.addColorStop(0,col[0]);gr.addColorStop(.5,col[1]);gr.addColorStop(1,col[2]);x.fillStyle=gr;x.fillRect(-90,-20,180,140);
+ for(let i=0;i<520;i++){x.globalAlpha=rr(.03,.16);x.fillStyle=col[Math.floor(R()*3)];x.beginPath();x.ellipse(rr(-75,75),rr(0,102),rr(1,9),rr(1,6),rr(0,3),0,7);x.fill()}
+ x.globalAlpha=1;x.fillStyle='rgba(20,6,0,.2)';x.fillRect(0,-20,90,140);
+ const[mv,sv]=veinsOf(k);
+ // cells between veins
+ x.lineWidth=.35;x.strokeStyle=vc;for(let i=0;i<1100;i++){x.globalAlpha=rr(.04,.2);const X=rr(-75,75),Y=rr(0,102);x.beginPath();x.moveTo(X,Y);x.lineTo(X+rr(-5,5),Y+rr(-4,5));x.stroke()}
+ x.globalAlpha=.55;x.fillStyle='#1b0803';for(const v of mv){P(x,blade(v.map(([a,b])=>[a+.9,b-.6]),3,.6));x.fill()}for(const v of sv){P(x,blade(v.map(([a,b])=>[a+.6,b-.5]),1.4,.3));x.globalAlpha=.3;x.fill()}
+ x.fillStyle=vc;for(const v of mv){x.globalAlpha=.95;P(x,blade(v,2.2,.4));x.fill()}for(const v of sv){x.globalAlpha=k=='ginkgo'?.42:.7;P(x,blade(v,k=='ginkgo'?.8:1.15,.25));x.fill()}
+ for(let i=0;i<14;i++){x.globalAlpha=rr(.15,.5);x.fillStyle='#1a0903';x.beginPath();x.ellipse(rr(-55,55),rr(8,92),rr(.4,2.4),rr(.4,1.8),rr(0,3),0,7);x.fill()}
+ x.restore();
+ x.save();x.lineWidth=2.6;x.strokeStyle='rgba(24,8,2,.42)';path(x);x.clip();x.stroke();x.restore();
+ x.fillStyle=col[1];P(x,blade(k=='maple'?[[0,2],[-1,-14],[-7,-28]]:[[0,3],[1,-14],[6,-30]],2.4,3.2));x.fill();
+ g.drawImage(t,ox,oy)});
+window.out=cv.toDataURL('image/webp',.88);document.body.append(cv);cv.style.cssText='width:100%;background:#1d120b';document.title='done'
+</script>

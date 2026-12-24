@@ -1,0 +1,11 @@
+# Netlify reads this file by itself: nothing to fill in on its build screen.
+[build]
+  command = ""
+  publish = "public"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  node_bundler = "esbuild"

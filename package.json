@@ -1,0 +1,15 @@
+{
+  "name": "mania",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server/node.js",
+    "test": "node --test server/api.test.js",
+    "media": "node tools/build-media.mjs atlas && node tools/build-media.mjs art"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.15"
+  }
+}
