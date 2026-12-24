@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MANIA</title>
+<meta name="claude:search" content="MANIA, an independent art gallery you walk through in 3D. A round hall with an autumn tree at its centre has four doors: charcoal drawings, Dreams of Bantangrol, illustrations, and studies after the great schools of art. Leaves follow the mouse; doors open onto rooms of pictures. Artist portfolio, virtual exhibition, in burnt brown, beige, gold and black.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="MANIA is an independent artistic space exploring the relationship between imagination, nostalgia, and visual expression. The gallery of visual artist Orga Lorg.">
+<meta property="og:title" content="MANIA, Independent Art Gallery"><meta property="og:type" content="website"><meta property="og:image" content="media/og.jpg">
+<meta name="theme-color" content="#120804">
+<link rel="icon" href="media/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<link rel="modulepreload" href="vendor/three.core.min.js"><link rel="modulepreload" href="vendor/three.module.min.js">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body class="loading">
+<div id="load" role="status"><div id="loadleaf"></div><p>MANIA</p><i><b id="bar"></b></i></div>
+<canvas id="stage" aria-hidden="true"></canvas>
+<header id="top"><button id="home" aria-label="MANIA, back to the entrance"></button>
+<nav aria-label="Gallery"><button data-go="catalogue">Catalogue</button><button data-go="artist">Artist</button><button data-go="contact">Contact</button><button id="sound" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 24 24"><path d="M3 12c3-6 5-6 7 0s4 6 7 0 3-4 4-3"/></svg></button></nav></header>
+<main id="panels"></main>
+<nav id="vine" aria-label="Stops in the hall"></nav>
+<section id="room" hidden aria-live="polite"><button id="leave" class="ghost">Back to the hall</button><div id="cap"></div><div id="walk"><button id="prev" aria-label="Previous work"></button><span id="count"></span><button id="next" aria-label="Next work"></button></div></section>
+<section id="book" class="sheet" hidden role="dialog" aria-label="Catalogue"></section>
+<section id="light" hidden role="dialog" aria-label="Artwork"></section>
+<div id="studio" hidden></div>
+<noscript><p style="position:fixed;inset:0;display:grid;place-items:center;background:#120804;color:#ead9b8">MANIA needs JavaScript to open its doors.</p></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
