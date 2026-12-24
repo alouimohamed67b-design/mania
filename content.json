@@ -1,49 +1,304 @@
 {
-  "version": 1,
-  "site": {
-    "name": "MANIA",
-    "tagline": "Independent Art Gallery",
-    "text": [
-      "MANIA is an independent artistic space exploring the relationship between imagination, nostalgia, and visual expression. Through illustration, charcoal drawing, fantasy, and mixed media, it brings together diverse works that reinterpret reality through a personal and symbolic perspective.",
-      "More than a gallery, MANIA is an evolving visual journal where emotions, memories, and imagined worlds meet."
-    ]
-  },
-  "artist": {
-    "name": "Orga Lorg",
-    "role": "Visual Artist",
-    "text": [
-      "Orga Lorg is an independent visual artist whose work explores fantasy, nostalgia, symbolism, and the emotional dimensions of imagination. Working across charcoal, illustration, and mixed media, he creates distinctive visual worlds that reinterpret reality through a personal artistic perspective.",
-      "His practice is driven by a fascination with beauty, mystery, and the relationship between the real and the imaginary."
-    ],
-    "portrait": "media/portrait.webp",
-    "cutout": "media/portrait-cut.webp"
-  },
-  "contact": { "email": "", "phone": "", "instagram": "", "facebook": "", "behance": "", "note": "" },
-  "rooms": [
-    { "id": "charcoal", "title": "رسمات الفحم", "subtitle": "Charcoal drawings", "text": "Dust, paper and shadow.", "works": [
-      { "id": "c1", "src": "media/art/charcoal-1.webp", "w": 1100, "h": 1380, "title": "Leaf", "medium": "", "year": "", "note": "", "placeholder": true },
-      { "id": "c2", "src": "media/art/charcoal-2.webp", "w": 1100, "h": 1380, "title": "Bare tree", "medium": "", "year": "", "note": "", "placeholder": true },
-      { "id": "c3", "src": "media/art/charcoal-3.webp", "w": 1100, "h": 1380, "title": "Stairway", "medium": "", "year": "", "note": "", "placeholder": true },
-      { "id": "c4", "src": "media/art/charcoal-4.webp", "w": 1400, "h": 1000, "title": "Eye", "medium": "", "year": "", "note": "", "placeholder": true },
-      { "id": "c5", "src": "media/art/charcoal-5.webp", "w": 1100, "h": 1380, "title": "Still life", "medium": "", "year": "", "note": "", "placeholder": true } ] },
-    { "id": "bantangrol", "title": "Dreams of Bantangrol", "subtitle": "أحلام بانتانغرول", "text": "A country that exists only after dark.", "works": [
-      { "id": "d1", "src": "media/art/dream-1.webp", "w": 1300, "h": 1300, "title": "Islands", "medium": "", "year": "", "note": "", "placeholder": true },
-      { "id": "d2", "src": "media/art/dream-2.webp", "w": 1100, "h": 1400, "title": "The door", "medium": "", "year": "", "note": "", "placeholder": true },
-      { "id": "d3", "src": "media/art/dream-3.webp", "w": 1500, "h": 1000, "title": "Leaf boat", "medium": "", "year": "", "note": "", "placeholder": true },
-      { "id": "d4", "src": "media/art/dream-4.webp", "w": 1100, "h": 1400, "title": "Moon stairs", "medium": "", "year": "", "note": "", "placeholder": true },
-      { "id": "d5", "src": "media/art/dream-5.webp", "w": 1300, "h": 1300, "title": "Lantern forest", "medium": "", "year": "", "note": "", "placeholder": true } ] },
-    { "id": "illustrations", "title": "Illustrations", "subtitle": "رسوم توضيحية", "text": "Pages hung up to dry.", "works": [
-      { "id": "i1", "src": "media/art/illus-1.webp", "w": 1100, "h": 1380, "title": "Moth", "medium": "", "year": "", "note": "", "placeholder": true },
-      { "id": "i2", "src": "media/art/illus-2.webp", "w": 1100, "h": 1380, "title": "Mushrooms", "medium": "", "year": "", "note": "", "placeholder": true },
-      { "id": "i3", "src": "media/art/illus-3.webp", "w": 1100, "h": 1380, "title": "Owl", "medium": "", "year": "", "note": "", "placeholder": true },
-      { "id": "i4", "src": "media/art/illus-4.webp", "w": 1380, "h": 1100, "title": "Fox", "medium": "", "year": "", "note": "", "placeholder": true },
-      { "id": "i5", "src": "media/art/illus-5.webp", "w": 1100, "h": 1380, "title": "Cup of autumn", "medium": "", "year": "", "note": "", "placeholder": true } ] },
-    { "id": "schools", "title": "تجارب و محاكاة للمدارس الفنية الكبرى", "subtitle": "Experiments after the great schools of art", "text": "One tree, seen through other eyes.", "works": [
-      { "id": "s1", "src": "media/art/school-1.webp", "w": 1400, "h": 1050, "title": "After Impressionism", "medium": "", "year": "", "note": "", "placeholder": true },
-      { "id": "s2", "src": "media/art/school-2.webp", "w": 1200, "h": 900, "title": "After Pointillism", "medium": "", "year": "", "note": "", "placeholder": true },
-      { "id": "s3", "src": "media/art/school-3.webp", "w": 1100, "h": 1380, "title": "After Cubism", "medium": "", "year": "", "note": "", "placeholder": true },
-      { "id": "s4", "src": "media/art/school-4.webp", "w": 1400, "h": 1100, "title": "After Expressionism", "medium": "", "year": "", "note": "", "placeholder": true },
-      { "id": "s5", "src": "media/art/school-5.webp", "w": 1100, "h": 1380, "title": "After Suprematism", "medium": "", "year": "", "note": "", "placeholder": true },
-      { "id": "s6", "src": "media/art/school-6.webp", "w": 1400, "h": 960, "title": "After Ukiyo-e", "medium": "", "year": "", "note": "", "placeholder": true } ] }
+ "version": 1,
+ "site": {
+  "name": "MANIA",
+  "tagline": "Independent Art Gallery",
+  "text": [
+   "MANIA is an independent artistic space exploring the relationship between imagination, nostalgia, and visual expression. Through illustration, charcoal drawing, fantasy, and mixed media, it brings together diverse works that reinterpret reality through a personal and symbolic perspective.",
+   "More than a gallery, MANIA is an evolving visual journal where emotions, memories, and imagined worlds meet."
   ]
+ },
+ "artist": {
+  "name": "Orga Lorg",
+  "role": "Visual Artist",
+  "text": [
+   "Orga Lorg is an independent visual artist whose work explores fantasy, nostalgia, symbolism, and the emotional dimensions of imagination. Working across charcoal, illustration, and mixed media, he creates distinctive visual worlds that reinterpret reality through a personal artistic perspective.",
+   "His practice is driven by a fascination with beauty, mystery, and the relationship between the real and the imaginary."
+  ],
+  "portrait": "media/portrait.webp",
+  "cutout": "media/portrait-cut.webp"
+ },
+ "contact": {
+  "email": "",
+  "phone": "",
+  "instagram": "",
+  "facebook": "",
+  "behance": "",
+  "note": ""
+ },
+ "rooms": [
+  {
+   "id": "charcoal",
+   "title": "رسمات الفحم",
+   "subtitle": "Charcoal drawings",
+   "text": "Dust, paper and shadow.",
+   "works": [
+    {
+     "id": "c1",
+     "src": "media/art/charcoal-1.webp",
+     "w": 1100,
+     "h": 1380,
+     "title": "Leaf",
+     "medium": "",
+     "year": "",
+     "note": "",
+     "placeholder": true
+    },
+    {
+     "id": "c2",
+     "src": "media/art/charcoal-2.webp",
+     "w": 1100,
+     "h": 1380,
+     "title": "Bare tree",
+     "medium": "",
+     "year": "",
+     "note": "",
+     "placeholder": true
+    },
+    {
+     "id": "c3",
+     "src": "media/art/charcoal-3.webp",
+     "w": 1100,
+     "h": 1380,
+     "title": "Stairway",
+     "medium": "",
+     "year": "",
+     "note": "",
+     "placeholder": true
+    },
+    {
+     "id": "c4",
+     "src": "media/art/charcoal-4.webp",
+     "w": 1400,
+     "h": 1000,
+     "title": "Eye",
+     "medium": "",
+     "year": "",
+     "note": "",
+     "placeholder": true
+    },
+    {
+     "id": "c5",
+     "src": "media/art/charcoal-5.webp",
+     "w": 1100,
+     "h": 1380,
+     "title": "Still life",
+     "medium": "",
+     "year": "",
+     "note": "",
+     "placeholder": true
+    }
+   ]
+  },
+  {
+   "id": "bantangrol",
+   "title": "Dreams of Bantangrol",
+   "subtitle": "أحلام بانتانغرول",
+   "text": "A country that exists only after dark.",
+   "works": [
+    {
+     "id": "d1",
+     "src": "media/art/dream-1.webp",
+     "w": 1300,
+     "h": 1300,
+     "title": "Islands",
+     "medium": "",
+     "year": "",
+     "note": "",
+     "placeholder": true
+    },
+    {
+     "id": "d2",
+     "src": "media/art/dream-2.webp",
+     "w": 1100,
+     "h": 1400,
+     "title": "The door",
+     "medium": "",
+     "year": "",
+     "note": "",
+     "placeholder": true
+    },
+    {
+     "id": "d3",
+     "src": "media/art/dream-3.webp",
+     "w": 1500,
+     "h": 1000,
+     "title": "Leaf boat",
+     "medium": "",
+     "year": "",
+     "note": "",
+     "placeholder": true
+    },
+    {
+     "id": "d4",
+     "src": "media/art/dream-4.webp",
+     "w": 1100,
+     "h": 1400,
+     "title": "Moon stairs",
+     "medium": "",
+     "year": "",
+     "note": "",
+     "placeholder": true
+    },
+    {
+     "id": "d5",
+     "src": "media/art/dream-5.webp",
+     "w": 1300,
+     "h": 1300,
+     "title": "Lantern forest",
+     "medium": "",
+     "year": "",
+     "note": "",
+     "placeholder": true
+    }
+   ]
+  },
+  {
+   "id": "illustrations",
+   "title": "Illustrations",
+   "subtitle": "رسوم توضيحية",
+   "text": "Pages hung up to dry.",
+   "works": [
+    {
+     "id": "wmy1yhhily0j1",
+     "src": "media/works/489cb4376b7a1f95a18238c651e51baa9c4a920d.webp",
+     "w": 1105,
+     "h": 1523,
+     "title": "The Surveyor",
+     "medium": "",
+     "year": "",
+     "note": ""
+    },
+    {
+     "id": "i2",
+     "src": "media/art/illus-2.webp",
+     "w": 1100,
+     "h": 1380,
+     "title": "Mushrooms",
+     "medium": "",
+     "year": "",
+     "note": "",
+     "placeholder": true
+    },
+    {
+     "id": "i3",
+     "src": "media/art/illus-3.webp",
+     "w": 1100,
+     "h": 1380,
+     "title": "Owl",
+     "medium": "",
+     "year": "",
+     "note": "",
+     "placeholder": true
+    },
+    {
+     "id": "i4",
+     "src": "media/art/illus-4.webp",
+     "w": 1380,
+     "h": 1100,
+     "title": "Fox",
+     "medium": "",
+     "year": "",
+     "note": "",
+     "placeholder": true
+    },
+    {
+     "id": "i1",
+     "src": "media/art/illus-1.webp",
+     "w": 1100,
+     "h": 1380,
+     "title": "Moth",
+     "medium": "",
+     "year": "",
+     "note": "",
+     "placeholder": true
+    },
+    {
+     "id": "i5",
+     "src": "media/art/illus-5.webp",
+     "w": 1100,
+     "h": 1380,
+     "title": "Cup of autumn",
+     "medium": "",
+     "year": "",
+     "note": "",
+     "placeholder": true
+    }
+   ]
+  },
+  {
+   "id": "schools",
+   "title": "تجارب و محاكاة للمدارس الفنية الكبرى",
+   "subtitle": "Experiments after the great schools of art",
+   "text": "One tree, seen through other eyes.",
+   "works": [
+    {
+     "id": "s1",
+     "src": "media/art/school-1.webp",
+     "w": 1400,
+     "h": 1050,
+     "title": "After Impressionism",
+     "medium": "",
+     "year": "",
+     "note": "",
+     "placeholder": true
+    },
+    {
+     "id": "s2",
+     "src": "media/art/school-2.webp",
+     "w": 1200,
+     "h": 900,
+     "title": "After Pointillism",
+     "medium": "",
+     "year": "",
+     "note": "",
+     "placeholder": true
+    },
+    {
+     "id": "s3",
+     "src": "media/art/school-3.webp",
+     "w": 1100,
+     "h": 1380,
+     "title": "After Cubism",
+     "medium": "",
+     "year": "",
+     "note": "",
+     "placeholder": true
+    },
+    {
+     "id": "s4",
+     "src": "media/art/school-4.webp",
+     "w": 1400,
+     "h": 1100,
+     "title": "After Expressionism",
+     "medium": "",
+     "year": "",
+     "note": "",
+     "placeholder": true
+    },
+    {
+     "id": "s5",
+     "src": "media/art/school-5.webp",
+     "w": 1100,
+     "h": 1380,
+     "title": "After Suprematism",
+     "medium": "",
+     "year": "",
+     "note": "",
+     "placeholder": true
+    },
+    {
+     "id": "s6",
+     "src": "media/art/school-6.webp",
+     "w": 1400,
+     "h": 960,
+     "title": "After Ukiyo-e",
+     "medium": "",
+     "year": "",
+     "note": "",
+     "placeholder": true
+    }
+   ]
+  }
+ ]
 }
